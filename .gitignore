@@ -1,0 +1,245 @@
+# ============================================
+# AI Content API - .gitignore
+# ============================================
+# This file prevents sensitive files from being 
+# tracked by Git
+# ============================================
+
+# --------------------------------------------
+# Environment & Secrets
+# --------------------------------------------
+# Environment variables (NEVER commit these)
+.env
+.env.local
+.env.production
+.env.*.local
+
+# Secret keys, API tokens, etc.
+*.key
+*.pem
+*.secret
+
+# --------------------------------------------
+# Python
+# --------------------------------------------
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# pyenv
+.python-version
+
+# pip
+pip-log.txt
+pip-delete-this-directory.txt
+
+# pytest
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# --------------------------------------------
+# Database Files
+# --------------------------------------------
+# SQLite databases (contain user data)
+*.db
+*.sqlite
+*.sqlite3
+content_api.db
+test_content_api.db
+
+# --------------------------------------------
+# Data Files (user-generated content)
+# --------------------------------------------
+data/
+*.json
+!package.json
+!tsconfig.json
+!jsconfig.json
+
+# --------------------------------------------
+# IDE & Editor
+# --------------------------------------------
+# VS Code
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+*.code-workspace
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# PyCharm
+.idea/
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# Notepad++
+notepad++Backup/
+
+# --------------------------------------------
+# OS Files
+# --------------------------------------------
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# --------------------------------------------
+# Docker
+# --------------------------------------------
+# Docker files (keep Dockerfile and docker-compose)
+.dockerignore
+
+# Docker volumes (if created locally)
+volumes/
+
+# --------------------------------------------
+# Logs
+# --------------------------------------------
+*.log
+logs/
+*.out
+*.err
+
+# --------------------------------------------
+# Testing
+# --------------------------------------------
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# --------------------------------------------
+# Jupyter Notebook
+# --------------------------------------------
+.ipynb_checkpoints
+
+# --------------------------------------------
+# Sphinx documentation
+# --------------------------------------------
+docs/_build/
+
+# --------------------------------------------
+# Build artifacts
+# --------------------------------------------
+*.pyc
+*.pyo
+*.pyd
+*.whl
+*.egg
+
+# --------------------------------------------
+# Temporary files
+# --------------------------------------------
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+
+# --------------------------------------------
+# Playwright
+# --------------------------------------------
+playwright-report/
+test-results/
+.blob-report/
+
+# --------------------------------------------
+# Alembic (keep migrations but ignore auto-generated)
+# --------------------------------------------
+# Keep the migration files, ignore only if needed
+# alembic/versions/*.py
+
+# --------------------------------------------
+# Secrets and Credentials
+# --------------------------------------------
+# Any file that might contain credentials
+credentials.json
+service-account.json
+*.p12
+*.pfx
+secrets/
+config/secrets/

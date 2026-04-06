@@ -1,0 +1,37 @@
+<section class="section experience" id="experience">
+    <div class="container">
+        <div class="section-header lazy-animate">
+            <span class="section-tag">Where I've worked</span>
+            <h2 class="section-title">Experience</h2>
+            <div class="section-divider"></div>
+        </div>
+        {% if portfolio.experience %}
+        <div class="timeline lazy-animate">
+            {% for exp in portfolio.experience %}
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <div>
+                            <h3 class="timeline-title">{{ exp.title }}</h3>
+                            <p class="timeline-company">{{ exp.company }}</p>
+                        </div>
+                        <span class="timeline-date">{{ exp.duration }}</span>
+                    </div>
+                    {% if exp.location %}
+                    <p class="timeline-location">
+                        <i class="bi bi-geo-alt me-1"></i>{{ exp.location }}
+                    </p>
+                    {% endif %}
+                    {% if exp.description %}
+                    <p class="timeline-description">{{ exp.description }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-center text-muted">No experience data available.</p>
+        {% endif %}
+    </div>
+</section>

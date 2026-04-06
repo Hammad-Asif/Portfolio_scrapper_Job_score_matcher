@@ -1,0 +1,36 @@
+<section class="section education" id="education">
+    <div class="container">
+        <div class="section-header lazy-animate">
+            <span class="section-tag">My academic background</span>
+            <h2 class="section-title">Education</h2>
+            <div class="section-divider"></div>
+        </div>
+        {% if portfolio.education %}
+        <div class="education-grid lazy-animate">
+            {% for edu in portfolio.education %}
+            <div class="education-card">
+                <div class="education-icon">
+                    <i class="bi bi-mortarboard"></i>
+                </div>
+                <div class="education-content">
+                    <h3 class="education-degree">{{ edu.degree }}</h3>
+                    <p class="education-institution">
+                        <i class="bi bi-building me-1"></i>{{ edu.institution }}
+                    </p>
+                    {% if edu.year %}
+                    <p class="education-year">
+                        <i class="bi bi-calendar3 me-1"></i>{{ edu.year }}
+                    </p>
+                    {% endif %}
+                    {% if edu.description %}
+                    <p class="education-description">{{ edu.description }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-center text-muted">No education data available.</p>
+        {% endif %}
+    </div>
+</section>

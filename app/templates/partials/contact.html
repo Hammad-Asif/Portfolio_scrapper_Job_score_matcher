@@ -1,0 +1,92 @@
+<section class="section contact" id="contact">
+    <div class="container">
+        <div class="section-header lazy-animate">
+            <span class="section-tag">Let's connect</span>
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="contact-content lazy-animate">
+            <div class="contact-info">
+                {% if portfolio.contact %}
+                {% if portfolio.contact.email %}
+                <a href="mailto:{{ portfolio.contact.email }}" class="contact-item">
+                    <div class="contact-icon">
+                        <i class="bi bi-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Email</h4>
+                        <p>{{ portfolio.contact.email }}</p>
+                    </div>
+                </a>
+                {% endif %}
+                {% if portfolio.contact.phone %}
+                <a href="tel:{{ portfolio.contact.phone }}" class="contact-item">
+                    <div class="contact-icon">
+                        <i class="bi bi-phone"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Phone</h4>
+                        <p>{{ portfolio.contact.phone }}</p>
+                    </div>
+                </a>
+                {% endif %}
+                {% if portfolio.contact.location %}
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="bi bi-geo-alt"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Location</h4>
+                        <p>{{ portfolio.contact.location }}</p>
+                    </div>
+                </div>
+                {% endif %}
+                {% if portfolio.contact.website %}
+                <a href="{{ portfolio.contact.website }}" target="_blank" rel="noopener" class="contact-item">
+                    <div class="contact-icon">
+                        <i class="bi bi-globe"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Website</h4>
+                        <p>{{ portfolio.contact.website }}</p>
+                    </div>
+                </a>
+                {% endif %}
+                {% else %}
+                <p class="text-center text-muted">No contact information available.</p>
+                {% endif %}
+            </div>
+            {% if portfolio.social_links %}
+            <div class="contact-socials">
+                <h3 class="text-center mb-4">Find me on</h3>
+                <div class="socials-grid">
+                    {% if portfolio.social_links.github %}
+                    <a href="{{ portfolio.social_links.github }}" target="_blank" rel="noopener" class="social-btn">
+                        <i class="bi bi-github"></i>
+                        <span>GitHub</span>
+                    </a>
+                    {% endif %}
+                    {% if portfolio.social_links.linkedin %}
+                    <a href="{{ portfolio.social_links.linkedin }}" target="_blank" rel="noopener" class="social-btn">
+                        <i class="bi bi-linkedin"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    {% endif %}
+                    {% if portfolio.social_links.twitter %}
+                    <a href="{{ portfolio.social_links.twitter }}" target="_blank" rel="noopener" class="social-btn">
+                        <i class="bi bi-twitter-x"></i>
+                        <span>Twitter</span>
+                    </a>
+                    {% endif %}
+                    {% for link in portfolio.social_links.other %}
+                    <a href="{{ link }}" target="_blank" rel="noopener" class="social-btn">
+                        <i class="bi bi-link-45deg"></i>
+                        <span>Social</span>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>

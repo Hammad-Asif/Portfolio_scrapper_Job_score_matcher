@@ -1,0 +1,70 @@
+<section class="hero" id="hero">
+    <div class="hero-bg">
+        <div class="hero-gradient"></div>
+        <div class="hero-particles" id="particles"></div>
+    </div>
+    <div class="container hero-content">
+        <div class="hero-text fade-in-up">
+            <p class="hero-greeting">Hello, I'm</p>
+            <h1 class="hero-name">{{ portfolio.name }}</h1>
+            <p class="hero-title">{{ portfolio.title }}</p>
+            <p class="hero-about">{{ portfolio.about[:150] }}{% if portfolio.about|length > 150 %}...{% endif %}</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-hero btn-primary">
+                    <i class="bi bi-collection me-2"></i>View My Work
+                </a>
+                <a href="#contact" class="btn btn-hero btn-outline">
+                    <i class="bi bi-envelope me-2"></i>Get In Touch
+                </a>
+            </div>
+            {% if portfolio.social_links %}
+            <div class="hero-socials">
+                {% if portfolio.social_links.github %}
+                <a href="{{ portfolio.social_links.github }}" target="_blank" rel="noopener" class="social-link" aria-label="GitHub">
+                    <i class="bi bi-github"></i>
+                </a>
+                {% endif %}
+                {% if portfolio.social_links.linkedin %}
+                <a href="{{ portfolio.social_links.linkedin }}" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">
+                    <i class="bi bi-linkedin"></i>
+                </a>
+                {% endif %}
+                {% if portfolio.social_links.twitter %}
+                <a href="{{ portfolio.social_links.twitter }}" target="_blank" rel="noopener" class="social-link" aria-label="Twitter">
+                    <i class="bi bi-twitter-x"></i>
+                </a>
+                {% endif %}
+                {% for link in portfolio.social_links.other %}
+                <a href="{{ link }}" target="_blank" rel="noopener" class="social-link" aria-label="Social link">
+                    <i class="bi bi-link-45deg"></i>
+                </a>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        <div class="hero-visual fade-in-up delay-200">
+            <div class="hero-code-card">
+                <div class="code-header">
+                    <span class="code-dot red"></span>
+                    <span class="code-dot yellow"></span>
+                    <span class="code-dot green"></span>
+                </div>
+                <div class="code-content">
+                    <code>
+                        <span class="code-keyword">const</span> <span class="code-var">developer</span> = {<br>
+                        &nbsp;&nbsp;<span class="code-prop">name</span>: <span class="code-str">"{{ portfolio.name }}"</span>,<br>
+                        &nbsp;&nbsp;<span class="code-prop">role</span>: <span class="code-str">"{{ portfolio.title }}"</span>,<br>
+                        &nbsp;&nbsp;<span class="code-prop">skills</span>: [<span class="code-str">"{{ portfolio.skills[0] if portfolio.skills else "Code" }}"</span>, ...],<br>
+                        &nbsp;&nbsp;<span class="code-prop">passion</span>: <span class="code-str">"Building things"</span><br>
+                        };
+                    </code>
+                </div>
+            </div>
+        </div>
+    </div>
+    <a href="#about" class="scroll-indicator" aria-label="Scroll down">
+        <div class="mouse">
+            <div class="wheel"></div>
+        </div>
+    </a>
+</section>

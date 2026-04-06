@@ -1,0 +1,23 @@
+<section class="section skills" id="skills">
+    <div class="container">
+        <div class="section-header lazy-animate">
+            <span class="section-tag">What I work with</span>
+            <h2 class="section-title">Skills & Technologies</h2>
+            <div class="section-divider"></div>
+        </div>
+        {% if portfolio.skills %}
+        <div class="skills-grid lazy-animate">
+            {% for skill in portfolio.skills %}
+            <div class="skill-card" data-delay="{{ loop.index0 * 50 }}">
+                <div class="skill-icon">
+                    <i class="bi bi-code-square"></i>
+                </div>
+                <h3 class="skill-name">{{ skill }}</h3>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-center text-muted">No skills data available.</p>
+        {% endif %}
+    </div>
+</section>

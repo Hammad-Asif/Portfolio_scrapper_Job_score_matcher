@@ -1,0 +1,43 @@
+<section class="section about" id="about">
+    <div class="container">
+        <div class="section-header lazy-animate">
+            <span class="section-tag">Get to know me</span>
+            <h2 class="section-title">About Me</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="about-content lazy-animate">
+            <div class="about-text">
+                <p>{{ portfolio.about }}</p>
+                {% if portfolio.skills %}
+                <div class="about-highlights">
+                    <div class="highlight-item">
+                        <i class="bi bi-code-slash"></i>
+                        <div>
+                            <h4>{{ portfolio.skills|length }}+</h4>
+                            <p>Technologies</p>
+                        </div>
+                    </div>
+                    {% if portfolio.projects %}
+                    <div class="highlight-item">
+                        <i class="bi bi-folder"></i>
+                        <div>
+                            <h4>{{ portfolio.projects|length }}+</h4>
+                            <p>Projects</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% if portfolio.experience %}
+                    <div class="highlight-item">
+                        <i class="bi bi-briefcase"></i>
+                        <div>
+                            <h4>{{ portfolio.experience|length }}+</h4>
+                            <p>Positions</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if portfolio %}{{ portfolio.name }} - Portfolio{% else %}Portfolio{% endif %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/static/css/portfolio.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">{% if portfolio %}{{ portfolio.name }}{% else %}Portfolio{% endif %}</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    {% if portfolio %}
+    {% include "partials/hero.html" %}
+    {% include "partials/about.html" %}
+    {% include "partials/skills.html" %}
+    {% include "partials/projects.html" %}
+    {% include "partials/experience.html" %}
+    {% include "partials/education.html" %}
+    {% include "partials/contact.html" %}
+    {% else %}
+    <section class="section no-data">
+        <div class="container text-center">
+            <i class="bi bi-inbox display-1 text-muted"></i>
+            <h2 class="mt-4">{{ message }}</h2>
+            <a href="/scraper/" class="btn btn-primary mt-3">
+                <i class="bi bi-arrow-left me-2"></i>Go to Scraper
+            </a>
+        </div>
+    </section>
+    {% endif %}
+
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2024 {% if portfolio %}{{ portfolio.name }}{% endif %}. Built with Portfolio Scraper.</p>
+            {% if portfolio and portfolio.source_url %}
+            <p class="text-muted small">Source: <a href="{{ portfolio.source_url }}" target="_blank" rel="noopener">{{ portfolio.source_url }}</a></p>
+            {% endif %}
+        </div>
+    </footer>
+
+    <a href="#" class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="bi bi-arrow-up"></i>
+    </a>
+
+    <script src="/static/js/portfolio.js"></script>
+</body>
+</html>
