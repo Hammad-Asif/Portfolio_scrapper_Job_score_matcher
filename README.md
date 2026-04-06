@@ -68,6 +68,8 @@ pytest tests/ -v
 
 ## Production Deployment
 
+> **Note:** This project uses **SQLite** by default. For production, you can continue with SQLite or optionally switch to PostgreSQL if you need multi-user concurrent access.
+
 ### Option 1: Docker Compose (Recommended)
 
 1. **Copy and configure environment:**
@@ -83,25 +85,24 @@ pytest tests/ -v
 
 3. **Start the stack:**
    ```bash
-   docker-compose up -d
+   docker-compose up -d --build
    ```
 
-4. **Run migrations:**
-   ```bash
-   docker-compose run --rm migrate
-   ```
-
-5. **Check the logs:**
+4. **Check the logs:**
    ```bash
    docker-compose logs -f api
    ```
 
-### Option 2: Manual Deployment
+5. **Verify deployment:**
+   - Open browser: http://localhost:8000
+   - Health check: http://localhost:8000/health
+
+### Option 2: Manual Deployment (SQLite)
 
 1. **Set up the server (Ubuntu/Debian):**
    ```bash
    sudo apt update
-   sudo apt install -y python3.11 python3.11-venv postgresql nginx
+   sudo apt install -y python3.11 python3.11-venv nginx
    ```
 
 2. **Clone and set up the application:**
@@ -120,21 +121,12 @@ pytest tests/ -v
    # Edit .env with production values
    ```
 
-4. **Set up PostgreSQL:**
-   ```bash
-   sudo -u postgres psql
-   CREATE DATABASE ai_content_db;
-   CREATE USER aiuser WITH PASSWORD 'secure_password';
-   GRANT ALL PRIVILEGES ON DATABASE ai_content_db TO aiuser;
-   \q
-   ```
-
-5. **Run migrations:**
+4. **Run migrations:**
    ```bash
    alembic upgrade head
    ```
 
-6. **Start with Gunicorn:**
+5. **Start with Gunicorn:**
    ```bash
    gunicorn app.main:app \
        --workers 4 \
@@ -147,25 +139,24 @@ pytest tests/ -v
 
 ### Option 3: Cloud Deployment
 
-#### AWS ECS / EKS
-- Build and push the Docker image to ECR
-- Deploy using ECS task definition or Kubernetes manifests
-- Use RDS PostgreSQL for the database
+#### Railway / Render
+- Connect your GitHub repository
+- Set environment variables in the dashboard
+- Deploy automatically on push
 
 #### Heroku
 ```bash
 heroku create your-app-name
-heroku addons:create heroku-postgresql:mini
 heroku config:set SECRET_KEY=$(python -c 'import secrets; print(secrets.token_urlsafe(32))')
 heroku config:set OPENROUTER_API_KEY=your-key
 git push heroku main
 heroku run alembic upgrade head
 ```
 
-#### Railway / Render
-- Connect your GitHub repository
-- Set environment variables in the dashboard
-- Deploy automatically on push
+> **Optional: PostgreSQL for Production** - If you need PostgreSQL instead of SQLite for production (for concurrent access), update `DATABASE_URL` in `.env`:
+> ```
+> DATABASE_URL=postgresql+psycopg2://user:password@localhost:5432/ai_content_db
+> ```
 
 ## Environment Variables
 
